@@ -1,0 +1,2144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KnapKart - Smart Beauty Shopping</title>
+    <style>
+        :root {
+            /* Beauty Theme Colors */
+            --primary-pink: #ff6b9d;
+            --primary-purple: #9c44dc;
+            --secondary-pink: #fce4ec;
+            --accent-gold: #ffd700;
+            --dark-gray: #2d2d2d;
+            --light-gray: #f5f5f5;
+            --white: #ffffff;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+            --gradient-primary: linear-gradient(135deg, #ff6b9d, #9c44dc);
+            --gradient-card: linear-gradient(135deg, #fce4ec, #e1bee7);
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: var(--gradient-primary);
+            min-height: 100vh;
+            color: var(--dark-gray);
+        }
+
+        /* Intro Page Styles */
+        .intro-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: var(--gradient-primary);
+            padding: 2rem;
+        }
+        
+        .intro-content {
+            text-align: center;
+            max-width: 1000px;
+            color: var(--white);
+        }
+        
+        .intro-header {
+            margin-bottom: 3rem;
+        }
+        
+        .intro-logo {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        
+        .intro-tagline {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        
+        .intro-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s, background 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+        
+        .feature-card p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .intro-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-large {
+            padding: 1.2rem 2.5rem;
+            font-size: 1.2rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: var(--gradient-primary);
+        }
+
+        .login-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-title {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .login-subtitle {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-pink);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient-primary);
+            color: var(--white);
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .signup-link {
+            margin-top: 1.5rem;
+            color: #666;
+        }
+
+        .signup-link a {
+            color: var(--primary-pink);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Header Navigation */
+        .header-nav {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .nav-btn {
+            background: transparent;
+            color: var(--primary-purple);
+            border: 2px solid var(--primary-purple);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--primary-purple);
+            color: var(--white);
+        }
+        
+        /* Search Section */
+        .search-section {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            align-items: center;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-pink);
+        }
+        
+        .btn-search {
+            background: var(--gradient-primary);
+            color: var(--white);
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+        
+        /* Category Checkboxes */
+        .category-checkboxes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .category-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            transition: all 0.3s;
+        }
+        
+        .category-checkbox:hover {
+            border-color: var(--primary-pink);
+            background: var(--secondary-pink);
+        }
+        
+        .category-check {
+            margin: 0;
+        }
+        
+        .category-checkbox input:checked + .checkmark {
+            background: var(--primary-pink);
+        }
+
+        /* Main App Styles */
+        .main-app {
+            display: none;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fce4ec, #e8f5e8);
+        }
+
+        .header {
+            background: var(--white);
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-logout {
+            background: var(--primary-purple);
+            color: var(--white);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .controls-section {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .control-label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark-gray);
+        }
+
+        .select-input, .number-input {
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .select-input:focus, .number-input:focus {
+            outline: none;
+            border-color: var(--primary-pink);
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .filter-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-generate {
+            padding: 1rem 2rem;
+            background: var(--gradient-primary);
+            color: var(--white);
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-2px);
+        }
+
+        .advisor-section {
+            background: linear-gradient(135deg, #e1bee7, #fce4ec);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .advisor-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-purple);
+        }
+
+        .advisor-text {
+            color: #666;
+        }
+
+        .results-section {
+            display: none;
+        }
+
+        .combos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .combo-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .combo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .combo-header {
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .combo-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .combo-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 1rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .combo-body {
+            padding: 1.5rem;
+        }
+
+        .product-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem;
+            border: 2px solid #f0f0f0;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .product-item:hover {
+            border-color: var(--primary-pink);
+        }
+
+        .product-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-name {
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .product-price {
+            color: var(--primary-purple);
+            font-weight: bold;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+            margin-top: 0.2rem;
+        }
+
+        .star {
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+        }
+
+        .category-badge {
+            background: var(--gradient-card);
+            color: var(--dark-gray);
+            padding: 0.2rem 0.6rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .discount-info {
+            background: linear-gradient(135deg, #4caf50, #8bc34a);
+            color: var(--white);
+            padding: 1rem;
+            text-align: center;
+            margin-top: 1rem;
+            border-radius: var(--border-radius);
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+
+        .discounted-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #4caf50;
+        }
+
+        .budget-tracker {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .budget-bar {
+            width: 100%;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .budget-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: width 0.5s;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-pink);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Products Page */
+        .products-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fce4ec, #e8f5e8);
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 2rem 0;
+        }
+        
+        .page-header h2 {
+            font-size: 2.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .product-filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-select {
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            background: var(--white);
+            cursor: pointer;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        
+        .product-image-large {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 2rem;
+        }
+        
+        .product-details {
+            padding: 1.5rem;
+        }
+        
+        .product-name-large {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark-gray);
+        }
+        
+        .product-price-large {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-purple);
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-rating-large {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .add-to-combo-btn {
+            width: 100%;
+            background: var(--gradient-primary);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .add-to-combo-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* Swap Modal */
+        .swap-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .swap-modal-content {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow);
+        }
+        
+        .swap-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+            background: var(--gradient-primary);
+            color: var(--white);
+        }
+        
+        .close-modal {
+            background: transparent;
+            border: none;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .swap-body {
+            padding: 2rem;
+        }
+        
+        .current-product {
+            margin-bottom: 2rem;
+        }
+        
+        .swap-suggestions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .swap-suggestion {
+            background: var(--light-gray);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .swap-suggestion:hover {
+            border-color: var(--primary-pink);
+            transform: scale(1.02);
+        }
+        
+        .combo-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn-action {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-swap {
+            background: var(--primary-purple);
+            color: var(--white);
+        }
+        
+        .btn-remove {
+            background: #ff4757;
+            color: var(--white);
+        }
+        
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .controls-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .combos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                padding: 0 1rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .intro-logo {
+                font-size: 2.5rem;
+            }
+            
+            .intro-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .intro-actions {
+                flex-direction: column;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .product-filters {
+                justify-content: center;
+            }
+            
+            .category-checkboxes {
+                justify-content: center;
+            }
+            
+            .header-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Intro Page -->
+    <div id="introPage" class="intro-container">
+        <div class="intro-content">
+            <div class="intro-header">
+                <h1 class="intro-logo">KnapKart</h1>
+                <p class="intro-tagline">Smart Beauty Shopping with AI-Powered Optimization</p>
+            </div>
+            
+            <div class="intro-features">
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>AI-Powered Combos</h3>
+                    <p>Advanced knapsack algorithms find the perfect product combinations within your budget</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Smart Optimization</h3>
+                    <p>Maximize value, diversity, and ratings while staying within budget constraints</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3>Dynamic Swapping</h3>
+                    <p>Easily swap products in combos with intelligent alternative suggestions</p>
+                </div>
+            </div>
+            
+            <div class="intro-actions">
+                <button class="btn-primary btn-large" onclick="showLogin()">Login / Sign Up</button>
+                <button class="btn-secondary btn-large" onclick="showProducts()">Browse Products</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container" style="display: none;">
+        <div class="login-card">
+            <h1 class="login-title">KnapKart</h1>
+            <p class="login-subtitle">Smart Beauty Shopping with AI-Powered Combos</p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="username">Username</label>
+                    <input type="text" id="username" class="form-input" placeholder="Enter your username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <input type="password" id="password" class="form-input" placeholder="Enter your password" required>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="remember">
+                    <label for="remember">Remember Me</label>
+                </div>
+                
+                <button type="submit" class="btn-primary">Login to KnapKart</button>
+                
+                <div class="signup-link">
+                    Don't have an account? <a href="#">Sign up here</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="main-app">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">KnapKart</div>
+                <div class="header-nav">
+                    <button class="nav-btn" onclick="showMainPage()">🏠 Home</button>
+                    <button class="nav-btn" onclick="showProductsPage()">📦 Products</button>
+                    <button class="nav-btn" onclick="showCombosPage()">🛒 Combos</button>
+                </div>
+                <div class="user-info">
+                    <span id="welcomeText">Welcome, User!</span>
+                    <button class="btn-logout" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <!-- Smart Cart Advisor -->
+            <div class="advisor-section">
+                <h2 class="advisor-title">🤖 Smart Cart Advisor</h2>
+                <p class="advisor-text" id="advisorText">Select your category and budget to get AI-powered beauty combo recommendations!</p>
+            </div>
+
+            <!-- Controls Section -->
+            <div class="controls-section">
+                <!-- Search Bar -->
+                <div class="search-section">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search products...">
+                    <button class="btn-search" onclick="searchProducts()">🔍</button>
+                </div>
+                
+                <div class="controls-grid">
+                    <div class="control-group">
+                        <label class="control-label">Categories (Select Multiple)</label>
+                        <div class="category-checkboxes">
+                            <label class="category-checkbox">
+                                <input type="checkbox" value="Makeup" class="category-check">
+                                <span class="checkmark"></span>
+                                Makeup
+                            </label>
+                            <label class="category-checkbox">
+                                <input type="checkbox" value="Skincare" class="category-check">
+                                <span class="checkmark"></span>
+                                Skincare
+                            </label>
+                            <label class="category-checkbox">
+                                <input type="checkbox" value="Haircare" class="category-check">
+                                <span class="checkmark"></span>
+                                Haircare
+                            </label>
+                            <label class="category-checkbox">
+                                <input type="checkbox" value="Fragrances" class="category-check">
+                                <span class="checkmark"></span>
+                                Fragrances
+                            </label>
+                            <label class="category-checkbox">
+                                <input type="checkbox" value="Accessories" class="category-check">
+                                <span class="checkmark"></span>
+                                Accessories
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Budget (₹)</label>
+                        <input type="number" id="budgetInput" class="number-input" placeholder="Enter your budget" min="100" max="50000">
+                    </div>
+                </div>
+                
+                <div class="filters">
+                    <div class="filter-checkbox">
+                        <input type="checkbox" id="highRatingFilter">
+                        <label for="highRatingFilter">Show only 4.5+ rated products</label>
+                    </div>
+                    
+                    <div class="filter-checkbox">
+                        <input type="checkbox" id="discountFilter">
+                        <label for="discountFilter">Show only discounted combos</label>
+                    </div>
+                    
+                    <div class="filter-checkbox">
+                        <input type="checkbox" id="diversityFilter" checked>
+                        <label for="diversityFilter">Maximize category diversity</label>
+                    </div>
+                </div>
+                
+                <button class="btn-generate" onclick="generateCombos()">🛒 Generate Smart Combos</button>
+            </div>
+
+            <!-- Loading -->
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Finding the perfect combos for you...</p>
+            </div>
+
+            <!-- Budget Tracker -->
+            <div id="budgetTracker" class="budget-tracker" style="display: none;">
+                <h3>Budget Utilization</h3>
+                <div class="budget-bar">
+                    <div class="budget-fill" id="budgetFill"></div>
+                </div>
+                <p><span id="usedBudget">₹0</span> / <span id="totalBudget">₹0</span></p>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="results-section">
+                <div id="combosGrid" class="combos-grid"></div>
+            </div>
+        </div>
+        
+        <!-- Products Page -->
+        <div id="productsPage" class="products-page" style="display: none;">
+            <div class="container">
+                <div class="page-header">
+                    <h2>All Products</h2>
+                    <div class="product-filters">
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="">All Categories</option>
+                            <option value="Makeup">Makeup</option>
+                            <option value="Skincare">Skincare</option>
+                            <option value="Haircare">Haircare</option>
+                            <option value="Fragrances">Fragrances</option>
+                            <option value="Accessories">Accessories</option>
+                        </select>
+                        <select id="ratingFilter" class="filter-select">
+                            <option value="">All Ratings</option>
+                            <option value="4.5">4.5+ Stars</option>
+                            <option value="4.0">4.0+ Stars</option>
+                        </select>
+                        <select id="priceSort" class="filter-select">
+                            <option value="">Sort by Price</option>
+                            <option value="low">Low to High</option>
+                            <option value="high">High to Low</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="productsGrid" class="products-grid"></div>
+            </div>
+        </div>
+        
+        <!-- Product Swap Modal -->
+        <div id="swapModal" class="swap-modal" style="display: none;">
+            <div class="swap-modal-content">
+                <div class="swap-header">
+                    <h3>Swap Product</h3>
+                    <button class="close-modal" onclick="closeSwapModal()">&times;</button>
+                </div>
+                <div class="swap-body">
+                    <div class="current-product">
+                        <h4>Current Product</h4>
+                        <div id="currentProductInfo"></div>
+                    </div>
+                    <div class="swap-suggestions">
+                        <h4>Smart Alternatives</h4>
+                        <div id="swapSuggestions"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // User state management (using variables since localStorage is not available)
+        let currentUser = null;
+        let userPreferences = {};
+        
+        // Comprehensive product data with 50+ products per category
+        const productData = {
+            Makeup: [
+                { id: 1, name: "Matte Lipstick - Ruby Red", price: 350, rating: 4.7, image: "lipstick1.jpg" },
+                { id: 2, name: "Liquid Foundation - Ivory", price: 899, rating: 4.5, image: "foundation1.jpg" },
+                { id: 3, name: "Mascara - Volume Max", price: 599, rating: 4.6, image: "mascara1.jpg" },
+                { id: 4, name: "Eyeshadow Palette - Nude", price: 1299, rating: 4.8, image: "eyeshadow1.jpg" },
+                { id: 5, name: "Compact Powder - Beige", price: 450, rating: 4.4, image: "compact1.jpg" },
+                { id: 6, name: "Eyeliner Pencil - Black", price: 249, rating: 4.5, image: "eyeliner1.jpg" },
+                { id: 7, name: "Blush - Peachy Pink", price: 550, rating: 4.6, image: "blush1.jpg" },
+                { id: 8, name: "Kajal Stick - Deep Black", price: 199, rating: 4.7, image: "kajal1.jpg" },
+                { id: 9, name: "Lip Gloss - Shimmer", price: 399, rating: 4.3, image: "lipgloss1.jpg" },
+                { id: 10, name: "Setting Spray - Matte", price: 799, rating: 4.8, image: "spray1.jpg" },
+                { id: 51, name: "BB Cream - Natural", price: 749, rating: 4.5, image: "bb1.jpg" },
+                { id: 52, name: "Concealer - Light", price: 529, rating: 4.6, image: "concealer1.jpg" },
+                { id: 53, name: "Bronzer - Sun Kissed", price: 699, rating: 4.4, image: "bronzer1.jpg" },
+                { id: 54, name: "Highlighter - Golden Glow", price: 849, rating: 4.7, image: "highlighter1.jpg" },
+                { id: 55, name: "Lip Liner - Nude", price: 299, rating: 4.3, image: "lipliner1.jpg" },
+                { id: 56, name: "Brow Pencil - Brown", price: 349, rating: 4.5, image: "brow1.jpg" },
+                { id: 57, name: "Face Primer - Smoothing", price: 649, rating: 4.6, image: "primer1.jpg" },
+                { id: 58, name: "Eye Primer - Long Lasting", price: 449, rating: 4.4, image: "eyeprimer1.jpg" },
+                { id: 59, name: "Contour Palette", price: 999, rating: 4.7, image: "contour1.jpg" },
+                { id: 60, name: "Liquid Lipstick - Berry", price: 399, rating: 4.5, image: "liquidlip1.jpg" },
+                { id: 61, name: "Waterproof Mascara", price: 699, rating: 4.8, image: "watermascara1.jpg" },
+                { id: 62, name: "Gel Eyeliner - Black", price: 449, rating: 4.6, image: "gelliner1.jpg" },
+                { id: 63, name: "Face Powder - Translucent", price: 599, rating: 4.4, image: "powder1.jpg" },
+                { id: 64, name: "Lip Balm - Tinted", price: 249, rating: 4.3, image: "balm1.jpg" },
+                { id: 65, name: "Eyeshadow Single - Gold", price: 349, rating: 4.5, image: "single1.jpg" },
+                { id: 66, name: "False Eyelashes - Natural", price: 199, rating: 4.2, image: "lashes1.jpg" },
+                { id: 67, name: "Makeup Remover - Gentle", price: 499, rating: 4.6, image: "remover1.jpg" },
+                { id: 68, name: "Foundation Brush", price: 899, rating: 4.7, image: "brush1.jpg" },
+                { id: 69, name: "Lip Scrub - Sugar", price: 299, rating: 4.4, image: "scrub1.jpg" },
+                { id: 70, name: "Color Corrector - Green", price: 449, rating: 4.3, image: "corrector1.jpg" },
+                { id: 71, name: "Matte Lipstick - Pink", price: 350, rating: 4.6, image: "pink1.jpg" },
+                { id: 72, name: "Shimmer Eyeshadow - Blue", price: 299, rating: 4.2, image: "blue1.jpg" },
+                { id: 73, name: "Cream Blush - Coral", price: 549, rating: 4.5, image: "cream1.jpg" },
+                { id: 74, name: "Lip Tint - Cherry", price: 349, rating: 4.4, image: "tint1.jpg" },
+                { id: 75, name: "Brow Gel - Clear", price: 399, rating: 4.3, image: "gel1.jpg" },
+                { id: 76, name: "Setting Powder - Banana", price: 649, rating: 4.6, image: "banana1.jpg" },
+                { id: 77, name: "Liquid Highlighter", price: 749, rating: 4.7, image: "liquid1.jpg" },
+                { id: 78, name: "Makeup Sponges (6 pack)", price: 299, rating: 4.2, image: "sponges1.jpg" },
+                { id: 79, name: "Eyeshadow Palette - Smokey", price: 1199, rating: 4.8, image: "smokey1.jpg" },
+                { id: 80, name: "Lip Oil - Nourishing", price: 449, rating: 4.5, image: "oil1.jpg" },
+                { id: 81, name: "Face Mist - Hydrating", price: 599, rating: 4.4, image: "mist1.jpg" },
+                { id: 82, name: "Contour Stick - Medium", price: 699, rating: 4.6, image: "stick1.jpg" },
+                { id: 83, name: "Glitter Eyeshadow - Silver", price: 399, rating: 4.3, image: "glitter1.jpg" },
+                { id: 84, name: "Lip Plumper - Clear", price: 549, rating: 4.2, image: "plumper1.jpg" },
+                { id: 85, name: "Face Serum - Glow", price: 899, rating: 4.7, image: "glow1.jpg" },
+                { id: 86, name: "Makeup Cleansing Wipes", price: 199, rating: 4.1, image: "wipes1.jpg" },
+                { id: 87, name: "Eyebrow Pomade", price: 649, rating: 4.5, image: "pomade1.jpg" },
+                { id: 88, name: "Lip Crayon - Red", price: 399, rating: 4.4, image: "crayon1.jpg" },
+                { id: 89, name: "Face Highlighter - Rose Gold", price: 799, rating: 4.8, image: "rose1.jpg" },
+                { id: 90, name: "Makeup Setting Mist", price: 649, rating: 4.6, image: "settingmist1.jpg" },
+                { id: 91, name: "Cream Foundation - Deep", price: 949, rating: 4.5, image: "deep1.jpg" },
+                { id: 92, name: "Eyeshadow Primer - Nude", price: 499, rating: 4.3, image: "nudeprimer1.jpg" },
+                { id: 93, name: "Lip Stain - Berry", price: 349, rating: 4.4, image: "stain1.jpg" },
+                { id: 94, name: "Face Bronzer - Matte", price: 749, rating: 4.7, image: "mattebronze1.jpg" },
+                { id: 95, name: "Makeup Brush Cleaner", price: 449, rating: 4.2, image: "cleaner1.jpg" },
+                { id: 96, name: "Eyeshadow Stick - Bronze", price: 599, rating: 4.5, image: "bronze1.jpg" },
+                { id: 97, name: "Lip Mask - Overnight", price: 699, rating: 4.6, image: "mask1.jpg" },
+                { id: 98, name: "Face Toner - Clarifying", price: 399, rating: 4.3, image: "clarify1.jpg" },
+                { id: 99, name: "Makeup Base - Smoothing", price: 749, rating: 4.4, image: "base1.jpg" },
+                { id: 100, name: "Eyebrow Scissors", price: 299, rating: 4.1, image: "scissors1.jpg" }
+            ],
+            Skincare: [
+                { id: 11, name: "Vitamin C Serum", price: 1199, rating: 4.8, image: "serum1.jpg" },
+                { id: 12, name: "Hyaluronic Acid Moisturizer", price: 899, rating: 4.7, image: "moisturizer1.jpg" },
+                { id: 13, name: "Face Wash - Neem", price: 299, rating: 4.5, image: "facewash1.jpg" },
+                { id: 14, name: "Sunscreen SPF 50", price: 599, rating: 4.6, image: "sunscreen1.jpg" },
+                { id: 15, name: "Night Cream - Anti-Aging", price: 1499, rating: 4.7, image: "nightcream1.jpg" },
+                { id: 16, name: "Face Scrub - Apricot", price: 349, rating: 4.4, image: "scrub1.jpg" },
+                { id: 17, name: "Toner - Rose Water", price: 399, rating: 4.5, image: "toner1.jpg" },
+                { id: 18, name: "Sheet Mask Set (5 pcs)", price: 499, rating: 4.6, image: "sheetmask1.jpg" },
+                { id: 19, name: "Eye Cream - Dark Circle", price: 799, rating: 4.7, image: "eyecream1.jpg" },
+                { id: 20, name: "Cleansing Oil", price: 699, rating: 4.5, image: "oil1.jpg" },
+                { id: 101, name: "Retinol Serum - 0.5%", price: 1399, rating: 4.8, image: "retinol1.jpg" },
+                { id: 102, name: "AHA Exfoliant - 7%", price: 949, rating: 4.6, image: "aha1.jpg" },
+                { id: 103, name: "BHA Liquid - 2%", price: 849, rating: 4.7, image: "bha1.jpg" },
+                { id: 104, name: "Niacinamide Serum - 10%", price: 649, rating: 4.5, image: "niacinamide1.jpg" },
+                { id: 105, name: "Peptide Moisturizer", price: 1199, rating: 4.6, image: "peptide1.jpg" },
+                { id: 106, name: "Clay Mask - Detox", price: 599, rating: 4.4, image: "clay1.jpg" },
+                { id: 107, name: "Micellar Water", price: 449, rating: 4.5, image: "micellar1.jpg" },
+                { id: 108, name: "Vitamin E Oil", price: 399, rating: 4.3, image: "vitE1.jpg" },
+                { id: 109, name: "Collagen Cream", price: 1299, rating: 4.7, image: "collagen1.jpg" },
+                { id: 110, name: "Tea Tree Oil - Pure", price: 299, rating: 4.6, image: "teatree1.jpg" },
+                { id: 111, name: "Glycolic Acid Toner", price: 699, rating: 4.5, image: "glycolic1.jpg" },
+                { id: 112, name: "Ceramide Cleanser", price: 549, rating: 4.4, image: "ceramide1.jpg" },
+                { id: 113, name: "Snail Mucin Essence", price: 899, rating: 4.8, image: "snail1.jpg" },
+                { id: 114, name: "Bakuchiol Serum", price: 1099, rating: 4.6, image: "bakuchiol1.jpg" },
+                { id: 115, name: "Hydrogel Eye Patches", price: 649, rating: 4.3, image: "patches1.jpg" },
+                { id: 116, name: "Centella Gel", price: 499, rating: 4.7, image: "centella1.jpg" },
+                { id: 117, name: "Lactic Acid Serum", price: 749, rating: 4.4, image: "lactic1.jpg" },
+                { id: 118, name: "Rosehip Oil", price: 799, rating: 4.8, image: "rosehip1.jpg" },
+                { id: 119, name: "Zinc Sunscreen SPF 30", price: 449, rating: 4.5, image: "zinc1.jpg" },
+                { id: 120, name: "Squalane Oil", price: 899, rating: 4.6, image: "squalane1.jpg" },
+                { id: 121, name: "Charcoal Mask", price: 399, rating: 4.2, image: "charcoal1.jpg" },
+                { id: 122, name: "Honey Face Wash", price: 349, rating: 4.4, image: "honey1.jpg" },
+                { id: 123, name: "Alpha Arbutin Serum", price: 699, rating: 4.7, image: "arbutin1.jpg" },
+                { id: 124, name: "Cucumber Gel - Soothing", price: 299, rating: 4.3, image: "cucumber1.jpg" },
+                { id: 125, name: "Mandelic Acid Toner", price: 649, rating: 4.5, image: "mandelic1.jpg" },
+                { id: 126, name: "Copper Peptide Serum", price: 1599, rating: 4.8, image: "copper1.jpg" },
+                { id: 127, name: "Oatmeal Cleanser", price: 449, rating: 4.2, image: "oatmeal1.jpg" },
+                { id: 128, name: "Green Tea Toner", price: 399, rating: 4.6, image: "greentea1.jpg" },
+                { id: 129, name: "Caffeine Eye Serum", price: 599, rating: 4.4, image: "caffeine1.jpg" },
+                { id: 130, name: "Azelaic Acid Cream", price: 849, rating: 4.7, image: "azelaic1.jpg" },
+                { id: 131, name: "Rice Water Cleanser", price: 499, rating: 4.3, image: "rice1.jpg" },
+                { id: 132, name: "Tranexamic Acid Serum", price: 999, rating: 4.6, image: "tranex1.jpg" },
+                { id: 133, name: "Aloe Vera Gel - Pure", price: 249, rating: 4.5, image: "aloe1.jpg" },
+                { id: 134, name: "Kojic Acid Soap", price: 199, rating: 4.1, image: "kojic1.jpg" },
+                { id: 135, name: "Fermented Essence", price: 1199, rating: 4.8, image: "ferment1.jpg" },
+                { id: 136, name: "Silk Amino Acids Serum", price: 899, rating: 4.4, image: "silk1.jpg" },
+                { id: 137, name: "Licorice Extract Toner", price: 549, rating: 4.6, image: "licorice1.jpg" },
+                { id: 138, name: "Matrixyl Peptide Cream", price: 1399, rating: 4.7, image: "matrixyl1.jpg" },
+                { id: 139, name: "Calendula Oil", price: 699, rating: 4.3, image: "calendula1.jpg" },
+                { id: 140, name: "Benzoyl Peroxide Gel", price: 399, rating: 4.2, image: "benzoyl1.jpg" },
+                { id: 141, name: "Chamomile Cleanser", price: 449, rating: 4.4, image: "chamomile1.jpg" },
+                { id: 142, name: "Resveratrol Serum", price: 1099, rating: 4.6, image: "resveratrol1.jpg" },
+                { id: 143, name: "Urea Moisturizer - 10%", price: 649, rating: 4.5, image: "urea1.jpg" },
+                { id: 144, name: "Panthenol Cream", price: 499, rating: 4.3, image: "panthenol1.jpg" },
+                { id: 145, name: "Peptide Eye Cream", price: 899, rating: 4.7, image: "pepeyecream1.jpg" },
+                { id: 146, name: "Salicylic Acid Cleanser", price: 549, rating: 4.4, image: "salicylic1.jpg" },
+                { id: 147, name: "Ferulic Acid Serum", price: 1299, rating: 4.8, image: "ferulic1.jpg" },
+                { id: 148, name: "Allantoin Gel", price: 399, rating: 4.2, image: "allantoin1.jpg" },
+                { id: 149, name: "Marine Collagen Mask", price: 799, rating: 4.6, image: "marine1.jpg" },
+                { id: 150, name: "Argan Oil - Organic", price: 899, rating: 4.7, image: "argan1.jpg" }
+            ],
+            Haircare: [
+                { id: 21, name: "Shampoo - Keratin Smooth", price: 549, rating: 4.6, image: "shampoo1.jpg" },
+                { id: 22, name: "Conditioner - Deep Repair", price: 599, rating: 4.5, image: "conditioner1.jpg" },
+                { id: 23, name: "Hair Serum - Frizz Control", price: 799, rating: 4.7, image: "hairserum1.jpg" },
+                { id: 24, name: "Hair Mask - Argan Oil", price: 899, rating: 4.8, image: "hairmask1.jpg" },
+                { id: 25, name: "Hair Oil - Coconut", price: 299, rating: 4.4, image: "hairoil1.jpg" },
+                { id: 26, name: "Leave-in Conditioner", price: 699, rating: 4.6, image: "leavein1.jpg" },
+                { id: 27, name: "Dry Shampoo", price: 449, rating: 4.3, image: "dryshampoo1.jpg" },
+                { id: 28, name: "Hair Spray - Strong Hold", price: 599, rating: 4.5, image: "hairspray1.jpg" },
+                { id: 29, name: "Scalp Scrub", price: 649, rating: 4.7, image: "scalpscrub1.jpg" },
+                { id: 30, name: "Heat Protectant Spray", price: 749, rating: 4.6, image: "heatspray1.jpg" },
+                { id: 151, name: "Hair Growth Serum", price: 1299, rating: 4.8, image: "growth1.jpg" },
+                { id: 152, name: "Purple Shampoo - Blonde", price: 649, rating: 4.5, image: "purple1.jpg" },
+                { id: 153, name: "Hair Wax - Strong Hold", price: 499, rating: 4.3, image: "wax1.jpg" },
+                { id: 154, name: "Curling Cream", price: 699, rating: 4.6, image: "curl1.jpg" },
+                { id: 155, name: "Straightening Cream", price: 799, rating: 4.4, image: "straight1.jpg" },
+                { id: 156, name: "Hair Gel - Ultra Hold", price: 349, rating: 4.2, image: "gel1.jpg" },
+                { id: 157, name: "Root Lift Spray", price: 549, rating: 4.5, image: "lift1.jpg" },
+                { id: 158, name: "Hair Mousse - Volume", price: 599, rating: 4.4, image: "mousse1.jpg" },
+                { id: 159, name: "Scalp Treatment Oil", price: 899, rating: 4.7, image: "scalp1.jpg" },
+                { id: 160, name: "Hair Detangler Spray", price: 399, rating: 4.3, image: "detangle1.jpg" },
+                { id: 161, name: "Protein Hair Treatment", price: 949, rating: 4.8, image: "protein1.jpg" },
+                { id: 162, name: "Hair Primer - Color Safe", price: 649, rating: 4.5, image: "primer1.jpg" },
+                { id: 163, name: "Sea Salt Spray", price: 449, rating: 4.2, image: "salt1.jpg" },
+                { id: 164, name: "Hair Gloss Treatment", price: 799, rating: 4.6, image: "gloss1.jpg" },
+                { id: 165, name: "Bamboo Hair Mask", price: 749, rating: 4.4, image: "bamboo1.jpg" },
+                { id: 166, name: "Hair Powder - Texture", price: 599, rating: 4.3, image: "powder1.jpg" },
+                { id: 167, name: "Split End Serum", price: 699, rating: 4.5, image: "split1.jpg" },
+                { id: 168, name: "Hair Clay - Matte", price: 549, rating: 4.4, image: "clay1.jpg" },
+                { id: 169, name: "Overnight Hair Treatment", price: 899, rating: 4.7, image: "overnight1.jpg" },
+                { id: 170, name: "Hair Perfume - Floral", price: 399, rating: 4.2, image: "hairperf1.jpg" },
+                { id: 171, name: "Color Depositing Shampoo", price: 749, rating: 4.6, image: "colordep1.jpg" },
+                { id: 172, name: "Hair Fibers - Black", price: 1199, rating: 4.5, image: "fibers1.jpg" },
+                { id: 173, name: "Scalp Massager Oil", price: 599, rating: 4.3, image: "massage1.jpg" },
+                { id: 174, name: "Hair Chalk - Temporary", price: 299, rating: 3.9, image: "chalk1.jpg" },
+                { id: 175, name: "Bond Building Treatment", price: 1399, rating: 4.8, image: "bond1.jpg" },
+                { id: 176, name: "Hair Extensions Shampoo", price: 649, rating: 4.4, image: "extension1.jpg" },
+                { id: 177, name: "Clarifying Shampoo", price: 499, rating: 4.5, image: "clarify1.jpg" },
+                { id: 178, name: "Hair Tonic - Growth", price: 799, rating: 4.6, image: "tonic1.jpg" },
+                { id: 179, name: "Color Safe Conditioner", price: 699, rating: 4.3, image: "colorsafe1.jpg" },
+                { id: 180, name: "Hair Sunscreen SPF 30", price: 549, rating: 4.2, image: "sunsafe1.jpg" },
+                { id: 181, name: "Keratin Hair Mask", price: 999, rating: 4.7, image: "keratin1.jpg" },
+                { id: 182, name: "Hair Dye - Natural Brown", price: 399, rating: 4.1, image: "dye1.jpg" },
+                { id: 183, name: "Volume Boosting Powder", price: 649, rating: 4.4, image: "volume1.jpg" },
+                { id: 184, name: "Hair Serum - Shine", price: 599, rating: 4.5, image: "shine1.jpg" },
+                { id: 185, name: "Dry Conditioner Spray", price: 499, rating: 4.3, image: "drycond1.jpg" },
+                { id: 186, name: "Hair Mask - Coconut", price: 749, rating: 4.6, image: "coconutmask1.jpg" },
+                { id: 187, name: "Edge Control Gel", price: 349, rating: 4.2, image: "edge1.jpg" },
+                { id: 188, name: "Hair Oil - Amla", price: 299, rating: 4.4, image: "amla1.jpg" },
+                { id: 189, name: "Hair Strengthening Serum", price: 899, rating: 4.7, image: "strength1.jpg" },
+                { id: 190, name: "Natural Hair Cleanser", price: 449, rating: 4.3, image: "natural1.jpg" },
+                { id: 191, name: "Hair Moisturizer - Daily", price: 599, rating: 4.5, image: "moist1.jpg" },
+                { id: 192, name: "Scalp Exfoliating Brush", price: 299, rating: 4.1, image: "brush1.jpg" },
+                { id: 193, name: "Hair Repair Concentrate", price: 1199, rating: 4.8, image: "repair1.jpg" },
+                { id: 194, name: "Thermal Protection Cream", price: 699, rating: 4.4, image: "thermal1.jpg" },
+                { id: 195, name: "Hair Color Remover", price: 549, rating: 4.2, image: "colorrem1.jpg" },
+                { id: 196, name: "Texturizing Spray", price: 599, rating: 4.3, image: "texture1.jpg" },
+                { id: 197, name: "Hair Mask - Honey", price: 649, rating: 4.6, image: "honeymask1.jpg" },
+                { id: 198, name: "Root Touch-up Spray", price: 799, rating: 4.5, image: "touchup1.jpg" },
+                { id: 199, name: "Hair Vitamins - Gummy", price: 1099, rating: 4.4, image: "vitamins1.jpg" },
+                { id: 200, name: "Styling Pomade", price: 549, rating: 4.3, image: "pomade1.jpg" }
+            ],
+            Fragrances: [
+                { id: 31, name: "Perfume - Floral Romance", price: 1999, rating: 4.8, image: "perfume1.jpg" },
+                { id: 32, name: "Body Mist - Vanilla", price: 599, rating: 4.5, image: "bodymist1.jpg" },
+                { id: 33, name: "Eau De Parfum - Citrus", price: 2499, rating: 4.7, image: "edp1.jpg" },
+                { id: 34, name: "Deodorant - Fresh", price: 299, rating: 4.4, image: "deo1.jpg" },
+                { id: 35, name: "Roll-on Perfume", price: 399, rating: 4.5, image: "rollon1.jpg" },
+                { id: 36, name: "Cologne - Woody", price: 1799, rating: 4.6, image: "cologne1.jpg" },
+                { id: 37, name: "Body Spray - Sport", price: 449, rating: 4.3, image: "bodyspray1.jpg" },
+                { id: 38, name: "Attar - Oud", price: 899, rating: 4.7, image: "attar1.jpg" },
+                { id: 39, name: "Room Freshener Set", price: 549, rating: 4.4, image: "roomfresh1.jpg" },
+                { id: 40, name: "Car Perfume", price: 349, rating: 4.5, image: "carperfume1.jpg" },
+                { id: 201, name: "Eau De Toilette - Fresh", price: 1599, rating: 4.6, image: "edt1.jpg" },
+                { id: 202, name: "Body Lotion - Rose", price: 449, rating: 4.4, image: "bodylotion1.jpg" },
+                { id: 203, name: "Perfume Oil - Jasmine", price: 699, rating: 4.7, image: "perfoil1.jpg" },
+                { id: 204, name: "Solid Perfume - Travel", price: 299, rating: 4.3, image: "solid1.jpg" },
+                { id: 205, name: "Body Wash - Lavender", price: 399, rating: 4.5, image: "bodywash1.jpg" },
+                { id: 206, name: "Perfume - Oriental", price: 2199, rating: 4.8, image: "oriental1.jpg" },
+                { id: 207, name: "Deodorant Stick - 48hr", price: 349, rating: 4.4, image: "deostick1.jpg" },
+                { id: 208, name: "Body Mist - Ocean Breeze", price: 549, rating: 4.3, image: "ocean1.jpg" },
+                { id: 209, name: "Aftershave - Cool", price: 799, rating: 4.6, image: "aftershave1.jpg" },
+                { id: 210, name: "Perfume - Amber Noir", price: 2799, rating: 4.9, image: "amber1.jpg" },
+                { id: 211, name: "Body Cream - Shea", price: 599, rating: 4.5, image: "shea1.jpg" },
+                { id: 212, name: "Hair Mist - Floral", price: 449, rating: 4.2, image: "hairmist1.jpg" },
+                { id: 213, name: "Room Spray - Citrus", price: 299, rating: 4.1, image: "roomspray1.jpg" },
+                { id: 214, name: "Perfume - Musk", price: 1899, rating: 4.7, image: "musk1.jpg" },
+                { id: 215, name: "Body Oil - Almond", price: 699, rating: 4.6, image: "bodyoil1.jpg" },
+                { id: 216, name: "Cologne - Aquatic", price: 1699, rating: 4.4, image: "aquatic1.jpg" },
+                { id: 217, name: "Perfume Atomizer Set", price: 399, rating: 4.3, image: "atomizer1.jpg" },
+                { id: 218, name: "Body Butter - Cocoa", price: 549, rating: 4.5, image: "butter1.jpg" },
+                { id: 219, name: "Fragrance Sample Set", price: 999, rating: 4.6, image: "samples1.jpg" },
+                { id: 220, name: "Perfume - Vanilla Bean", price: 1999, rating: 4.8, image: "vanilla1.jpg" },
+                { id: 221, name: "Antiperspirant - Clinical", price: 649, rating: 4.7, image: "clinical1.jpg" },
+                { id: 222, name: "Body Splash - Tropical", price: 349, rating: 4.2, image: "tropical1.jpg" },
+                { id: 223, name: "Perfume - White Tea", price: 2399, rating: 4.8, image: "whitetea1.jpg" },
+                { id: 224, name: "Scented Candle - Sandalwood", price: 799, rating: 4.5, image: "candle1.jpg" },
+                { id: 225, name: "Body Mist - Berry Fusion", price: 499, rating: 4.3, image: "berry1.jpg" },
+                { id: 226, name: "Perfume - Black Orchid", price: 3199, rating: 4.9, image: "orchid1.jpg" },
+                { id: 227, name: "Foot Cream - Peppermint", price: 299, rating: 4.1, image: "foot1.jpg" },
+                { id: 228, name: "Body Spray - Cool Ice", price: 399, rating: 4.4, image: "ice1.jpg" },
+                { id: 229, name: "Perfume - Garden Fresh", price: 1799, rating: 4.6, image: "garden1.jpg" },
+                { id: 230, name: "Hand Cream - Rose", price: 249, rating: 4.3, image: "handcream1.jpg" },
+                { id: 231, name: "Body Mist - Cucumber", price: 449, rating: 4.2, image: "cucumbermist1.jpg" },
+                { id: 232, name: "Perfume - Tobacco Vanilla", price: 2699, rating: 4.8, image: "tobacco1.jpg" },
+                { id: 233, name: "Deodorant Spray - Natural", price: 399, rating: 4.5, image: "natural1.jpg" },
+                { id: 234, name: "Body Lotion - Coconut", price: 349, rating: 4.4, image: "coconut1.jpg" },
+                { id: 235, name: "Perfume - Cherry Blossom", price: 2199, rating: 4.7, image: "cherry1.jpg" },
+                { id: 236, name: "Room Diffuser - Eucalyptus", price: 899, rating: 4.6, image: "diffuser1.jpg" },
+                { id: 237, name: "Body Wash - Mint", price: 299, rating: 4.2, image: "mint1.jpg" },
+                { id: 238, name: "Perfume - Bergamot", price: 1999, rating: 4.5, image: "bergamot1.jpg" },
+                { id: 239, name: "Body Scrub - Coffee", price: 449, rating: 4.7, image: "coffee1.jpg" },
+                { id: 240, name: "Perfume - Peony & Blush", price: 2499, rating: 4.8, image: "peony1.jpg" },
+                { id: 241, name: "Lip Balm - Mint", price: 199, rating: 4.1, image: "mintbalm1.jpg" },
+                { id: 242, name: "Body Mist - Apple", price: 399, rating: 4.3, image: "apple1.jpg" },
+                { id: 243, name: "Perfume - Dark Romance", price: 2899, rating: 4.9, image: "dark1.jpg" },
+                { id: 244, name: "Body Oil - Jojoba", price: 599, rating: 4.6, image: "jojoba1.jpg" },
+                { id: 245, name: "Cologne - Mediterranean", price: 1599, rating: 4.4, image: "med1.jpg" },
+                { id: 246, name: "Body Lotion - Honey", price: 399, rating: 4.5, image: "honeylotion1.jpg" },
+                { id: 247, name: "Perfume - Citrus Bloom", price: 1899, rating: 4.6, image: "bloom1.jpg" },
+                { id: 248, name: "Room Spray - Clean Linen", price: 249, rating: 4.0, image: "linen1.jpg" },
+                { id: 249, name: "Body Butter - Mango", price: 499, rating: 4.7, image: "mango1.jpg" },
+                { id: 250, name: "Perfume Gift Set", price: 3999, rating: 4.8, image: "giftset1.jpg" }
+            ],
+            Accessories: [
+                { id: 41, name: "Makeup Brushes Set (12 pcs)", price: 999, rating: 4.7, image: "brushes1.jpg" },
+                { id: 42, name: "Beauty Blender", price: 399, rating: 4.6, image: "blender1.jpg" },
+                { id: 43, name: "Makeup Bag - Travel", price: 599, rating: 4.5, image: "bag1.jpg" },
+                { id: 44, name: "Hair Clips Set (10 pcs)", price: 249, rating: 4.4, image: "clips1.jpg" },
+                { id: 45, name: "Makeup Mirror - LED", price: 1299, rating: 4.8, image: "mirror1.jpg" },
+                { id: 46, name: "Hair Straightener", price: 1799, rating: 4.6, image: "straightener1.jpg" },
+                { id: 47, name: "Hair Dryer - Ionic", price: 2199, rating: 4.7, image: "dryer1.jpg" },
+                { id: 48, name: "Tweezers Set", price: 299, rating: 4.5, image: "tweezers1.jpg" },
+                { id: 49, name: "Nail Kit - Professional", price: 799, rating: 4.6, image: "nailkit1.jpg" },
+                { id: 50, name: "Makeup Organizer", price: 899, rating: 4.5, image: "organizer1.jpg" },
+                { id: 251, name: "Curling Iron - Ceramic", price: 1499, rating: 4.5, image: "curlingiron1.jpg" },
+                { id: 252, name: "Face Roller - Jade", price: 699, rating: 4.4, image: "roller1.jpg" },
+                { id: 253, name: "Lash Curler - Professional", price: 399, rating: 4.6, image: "lashcurler1.jpg" },
+                { id: 254, name: "Makeup Sponge Set (6 pcs)", price: 199, rating: 4.2, image: "sponges1.jpg" },
+                { id: 255, name: "Hair Brush - Detangling", price: 549, rating: 4.5, image: "detanglebrush1.jpg" },
+                { id: 256, name: "Vanity Organizer - Rotating", price: 1199, rating: 4.7, image: "vanity1.jpg" },
+                { id: 257, name: "Nail File Set (5 pcs)", price: 149, rating: 4.1, image: "nailfile1.jpg" },
+                { id: 258, name: "Hair Towel - Microfiber", price: 299, rating: 4.3, image: "hairtowel1.jpg" },
+                { id: 259, name: "Makeup Lighting - Ring", price: 1599, rating: 4.8, image: "ringlight1.jpg" },
+                { id: 260, name: "Beauty Fridge - Mini", price: 2999, rating: 4.6, image: "fridge1.jpg" },
+                { id: 261, name: "Silk Pillowcase", price: 1299, rating: 4.7, image: "pillowcase1.jpg" },
+                { id: 262, name: "Magnifying Mirror - 10X", price: 799, rating: 4.4, image: "magnify1.jpg" },
+                { id: 263, name: "Hair Ties - Silk (20 pcs)", price: 399, rating: 4.2, image: "silkties1.jpg" },
+                { id: 264, name: "Compact Mirror - Travel", price: 199, rating: 4.0, image: "compact1.jpg" },
+                { id: 265, name: "Makeup Brush Cleaner", price: 699, rating: 4.5, image: "brushcleaner1.jpg" },
+                { id: 266, name: "Hair Steamer - Professional", price: 3499, rating: 4.8, image: "steamer1.jpg" },
+                { id: 267, name: "Nail Drill - Electric", price: 1899, rating: 4.3, image: "naildrill1.jpg" },
+                { id: 268, name: "Face Mask Applicator", price: 149, rating: 4.1, image: "applicator1.jpg" },
+                { id: 269, name: "Hair Crimper - Zig Zag", price: 999, rating: 4.2, image: "crimper1.jpg" },
+                { id: 270, name: "Eyebrow Stencil Kit", price: 299, rating: 4.4, image: "stencil1.jpg" },
+                { id: 271, name: "Makeup Train Case", price: 1999, rating: 4.6, image: "traincase1.jpg" },
+                { id: 272, name: "Hot Air Brush", price: 1299, rating: 4.5, image: "hotbrush1.jpg" },
+                { id: 273, name: "Nail Lamp - UV LED", price: 899, rating: 4.7, image: "naillamp1.jpg" },
+                { id: 274, name: "Face Cleansing Brush", price: 1199, rating: 4.6, image: "cleanbrush1.jpg" },
+                { id: 275, name: "Hair Clip Organizer", price: 399, rating: 4.1, image: "cliporg1.jpg" },
+                { id: 276, name: "Portable Makeup Chair", price: 2499, rating: 4.4, image: "chair1.jpg" },
+                { id: 277, name: "Lighted Makeup Case", price: 3999, rating: 4.8, image: "lightcase1.jpg" },
+                { id: 278, name: "Hair Extension Clips", price: 199, rating: 4.0, image: "extclips1.jpg" },
+                { id: 279, name: "Makeup Palette Organizer", price: 599, rating: 4.3, image: "paletteorg1.jpg" },
+                { id: 280, name: "Professional Scissors Set", price: 799, rating: 4.5, image: "scissors1.jpg" },
+                { id: 281, name: "Hair Wrap - Satin", price: 299, rating: 4.2, image: "wrap1.jpg" },
+                { id: 282, name: "Nail Art Kit", price: 699, rating: 4.4, image: "nailart1.jpg" },
+                { id: 283, name: "Face Massager - Electric", price: 1499, rating: 4.6, image: "massage1.jpg" },
+                { id: 284, name: "Hair Comb Set - Wide Tooth", price: 249, rating: 4.1, image: "comb1.jpg" },
+                { id: 285, name: "Makeup Artist Belt", price: 899, rating: 4.3, image: "belt1.jpg" },
+                { id: 286, name: "LED Vanity Bulbs (10 pcs)", price: 1199, rating: 4.7, image: "bulbs1.jpg" },
+                { id: 287, name: "Hair Bonnet - Silk", price: 399, rating: 4.4, image: "bonnet1.jpg" },
+                { id: 288, name: "Nail Dust Collector", price: 1999, rating: 4.5, image: "dustcoll1.jpg" },
+                { id: 289, name: "Makeup Trolley Case", price: 4999, rating: 4.8, image: "trolley1.jpg" },
+                { id: 290, name: "Hair Cutting Cape", price: 199, rating: 4.0, image: "cape1.jpg" },
+                { id: 291, name: "Beauty Tool Sterilizer", price: 1599, rating: 4.6, image: "sterilize1.jpg" },
+                { id: 292, name: "Portable Hair Washer", price: 2199, rating: 4.3, image: "washer1.jpg" },
+                { id: 293, name: "Makeup Palette Mixing", price: 299, rating: 4.1, image: "mixing1.jpg" },
+                { id: 294, name: "Hair Sectioning Clips (12)", price: 199, rating: 4.2, image: "section1.jpg" },
+                { id: 295, name: "Nail Polish Organizer", price: 799, rating: 4.4, image: "polishorg1.jpg" },
+                { id: 296, name: "Heated Eyelash Curler", price: 699, rating: 4.5, image: "heatedcurl1.jpg" },
+                { id: 297, name: "Hair Mannequin Head", price: 1199, rating: 4.2, image: "mannequin1.jpg" },
+                { id: 298, name: "Makeup Brush Holder", price: 399, rating: 4.3, image: "brushhold1.jpg" },
+                { id: 299, name: "Hair Color Brush Set", price: 599, rating: 4.4, image: "colorbrush1.jpg" },
+                { id: 300, name: "Professional Makeup Kit", price: 5999, rating: 4.9, image: "prokit1.jpg" }
+            ]
+        };
+
+        // Color schemes for different categories
+        const categoryColors = {
+            Makeup: ['linear-gradient(135deg, #ff6b9d, #ff8a9b)', '#ff6b9d'],
+            Skincare: ['linear-gradient(135deg, #4ecdc4, #44a08d)', '#4ecdc4'],
+            Haircare: ['linear-gradient(135deg, #f7971e, #ffd200)', '#f7971e'],
+            Fragrances: ['linear-gradient(135deg, #9c27b0, #e1bee7)', '#9c27b0'],
+            Accessories: ['linear-gradient(135deg, #ff5722, #ff8a65)', '#ff5722']
+        };
+
+        // Current page state
+        let currentPage = 'intro';
+        let allProducts = [];
+        let currentCombos = [];
+        let swapContext = null;
+        
+        // Initialize all products array
+        function initializeProducts() {
+            allProducts = [];
+            Object.values(productData).forEach(categoryProducts => {
+                allProducts = allProducts.concat(categoryProducts);
+            });
+        }
+        
+        // Show different pages
+        function showIntro() {
+            document.getElementById('introPage').style.display = 'flex';
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'none';
+            currentPage = 'intro';
+        }
+        
+        function showLogin() {
+            document.getElementById('introPage').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('mainApp').style.display = 'none';
+            currentPage = 'login';
+        }
+        
+        function showProducts() {
+            if (!currentUser) {
+                showLogin();
+                return;
+            }
+            showProductsPage();
+        }
+        
+        function showMainPage() {
+            document.getElementById('productsPage').style.display = 'none';
+            document.querySelector('.container').style.display = 'block';
+            updateNavButtons();
+        }
+        
+        function showProductsPage() {
+            document.getElementById('productsPage').style.display = 'block';
+            document.querySelector('.container').style.display = 'none';
+            displayAllProducts();
+            updateNavButtons();
+        }
+        
+        function showCombosPage() {
+            document.getElementById('productsPage').style.display = 'none';
+            document.querySelector('.container').style.display = 'block';
+            updateNavButtons();
+        }
+        
+        function updateNavButtons() {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            if (document.getElementById('productsPage').style.display === 'block') {
+                document.querySelectorAll('.nav-btn')[1].classList.add('active');
+            } else {
+                document.querySelectorAll('.nav-btn')[0].classList.add('active');
+            }
+        }
+
+        // Login functionality
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username && password) {
+                currentUser = { username: username };
+                document.getElementById('welcomeText').textContent = `Welcome, ${username}!`;
+                showMainApp();
+            }
+        });
+
+        function showMainApp() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('introPage').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
+            showMainPage();
+            initializeProducts();
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('mainApp').style.display = 'none';
+            document.getElementById('introPage').style.display = 'none';
+            document.getElementById('loginForm').reset();
+        }
+        
+        // Search functionality
+        function searchProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            displayAllProducts(searchTerm);
+        }
+        
+        // Display all products with optional filtering
+        function displayAllProducts(searchTerm = '') {
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            const ratingFilter = parseFloat(document.getElementById('ratingFilter').value) || 0;
+            const priceSort = document.getElementById('priceSort').value;
+            
+            let filteredProducts = allProducts.filter(product => {
+                const matchesSearch = searchTerm === '' || 
+                    product.name.toLowerCase().includes(searchTerm) ||
+                    getCategoryForProduct(product.id).toLowerCase().includes(searchTerm);
+                
+                const matchesCategory = categoryFilter === '' || 
+                    getCategoryForProduct(product.id) === categoryFilter;
+                
+                const matchesRating = product.rating >= ratingFilter;
+                
+                return matchesSearch && matchesCategory && matchesRating;
+            });
+            
+            // Sort by price if requested
+            if (priceSort === 'low') {
+                filteredProducts.sort((a, b) => a.price - b.price);
+            } else if (priceSort === 'high') {
+                filteredProducts.sort((a, b) => b.price - a.price);
+            }
+            
+            const productsGrid = document.getElementById('productsGrid');
+            
+            if (filteredProducts.length === 0) {
+                productsGrid.innerHTML = '<div style="text-align: center; grid-column: 1 / -1; padding: 2rem;"><h3>No products found</h3><p>Try adjusting your search or filters.</p></div>';
+                return;
+            }
+            
+            productsGrid.innerHTML = filteredProducts.map(product => {
+                const category = getCategoryForProduct(product.id);
+                const gradient = generateProductImage(category, product.name);
+                
+                return `
+                    <div class="product-card">
+                        <div class="product-image-large" style="background: ${gradient}">
+                            ${product.name.substring(0, 2).toUpperCase()}
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name-large">${product.name}</div>
+                            <div class="product-price-large">₹${product.price}</div>
+                            <div class="product-rating-large">
+                                ${generateStars(product.rating)}
+                                <span>(${product.rating})</span>
+                            </div>
+                            <div class="category-badge">${category}</div>
+                            <button class="add-to-combo-btn" onclick="addToCombo(${product.id})">Add to Combo</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Add event listeners for product filters
+        function initializeProductFilters() {
+            document.getElementById('categoryFilter').addEventListener('change', () => displayAllProducts());
+            document.getElementById('ratingFilter').addEventListener('change', () => displayAllProducts());
+            document.getElementById('priceSort').addEventListener('change', () => displayAllProducts());
+            document.getElementById('searchInput').addEventListener('input', searchProducts);
+        }
+        
+        // Add product to combo (placeholder)
+        function addToCombo(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            if (product) {
+                alert(`${product.name} would be added to your combo! This feature connects with the combo generator.`);
+            }
+        }
+
+        // Knapsack Algorithm Implementation
+        function knapsackOptimization(products, budget, prioritizeDiversity = false) {
+            const n = products.length;
+            
+            // Create DP table
+            const dp = Array(n + 1).fill().map(() => Array(budget + 1).fill(0));
+            const keep = Array(n + 1).fill().map(() => Array(budget + 1).fill(false));
+            
+            // Calculate value for each product (rating * 100 + bonus)
+            const productValues = products.map(product => {
+                let baseValue = product.rating * 100;
+                if (prioritizeDiversity) baseValue += 50; // Diversity bonus
+                return Math.round(baseValue);
+            });
+            
+            // Fill DP table
+            for (let i = 1; i <= n; i++) {
+                for (let w = 1; w <= budget; w++) {
+                    const weight = products[i - 1].price;
+                    const value = productValues[i - 1];
+                    
+                    if (weight <= w) {
+                        if (value + dp[i - 1][w - weight] > dp[i - 1][w]) {
+                            dp[i][w] = value + dp[i - 1][w - weight];
+                            keep[i][w] = true;
+                        } else {
+                            dp[i][w] = dp[i - 1][w];
+                        }
+                    } else {
+                        dp[i][w] = dp[i - 1][w];
+                    }
+                }
+            }
+            
+            // Backtrack to find selected items
+            const selectedProducts = [];
+            let w = budget;
+            
+            for (let i = n; i > 0 && w > 0; i--) {
+                if (keep[i][w]) {
+                    selectedProducts.unshift(products[i - 1]);
+                    w -= products[i - 1].price;
+                }
+            }
+            
+            return {
+                products: selectedProducts,
+                totalValue: dp[n][budget],
+                totalPrice: selectedProducts.reduce((sum, p) => sum + p.price, 0),
+                averageRating: selectedProducts.reduce((sum, p) => sum + p.rating, 0) / selectedProducts.length
+            };
+        }
+
+        // Generate multiple combo variations
+        function generateMultipleCombos(allProducts, budget, filters) {
+            const combos = [];
+            
+            // Filter products based on rating if requested
+            let filteredProducts = allProducts;
+            if (filters.highRating) {
+                filteredProducts = allProducts.filter(p => p.rating >= 4.5);
+            }
+            
+            // Combo 1: Maximum value optimization
+            const combo1 = knapsackOptimization(filteredProducts, budget, false);
+            if (combo1.products.length > 0) {
+                combos.push({
+                    ...combo1,
+                    title: "Maximum Value Combo",
+                    description: "Best rating-to-price ratio",
+                    type: "value"
+                });
+            }
+            
+            // Combo 2: Category diversity optimization
+            if (filters.diversity) {
+                const combo2 = knapsackOptimization(filteredProducts, budget, true);
+                if (combo2.products.length > 0) {
+                    combos.push({
+                        ...combo2,
+                        title: "Diverse Selection Combo",
+                        description: "Products from multiple categories",
+                        type: "diversity"
+                    });
+                }
+            }
+            
+            // Combo 3: Budget maximization (use 90-95% of budget)
+            const targetBudget = Math.floor(budget * 0.9);
+            const combo3 = knapsackOptimization(filteredProducts, targetBudget, false);
+            if (combo3.products.length > 0) {
+                combos.push({
+                    ...combo3,
+                    title: "Budget Maximizer Combo",
+                    description: "Uses most of your budget efficiently",
+                    type: "budget"
+                });
+            }
+            
+            return combos;
+        }
+
+        // Calculate discounts
+        function calculateDiscounts(products) {
+            let discount = 0;
+            let discountReason = [];
+            
+            // 10% off for 3+ products
+            if (products.length >= 3) {
+                discount = Math.max(discount, 10);
+                discountReason.push(`${products.length} products`);
+            }
+            
+            // 15% off for 5+ products
+            if (products.length >= 5) {
+                discount = Math.max(discount, 15);
+                discountReason = [`${products.length} products`];
+            }
+            
+            // Category diversity bonus
+            const categories = [...new Set(products.map(p => getCategoryForProduct(p.id)))];
+            if (categories.length >= 4) {
+                discount = Math.max(discount, 20);
+                discountReason.push(`${categories.length} categories`);
+            }
+            
+            return { discount, reason: discountReason.join(' + ') };
+        }
+
+        // Get category for product ID
+        function getCategoryForProduct(productId) {
+            for (const [category, products] of Object.entries(productData)) {
+                if (products.some(p => p.id === productId)) {
+                    return category;
+                }
+            }
+            return 'Unknown';
+        }
+
+        // Generate product image with gradient
+        function generateProductImage(category, productName) {
+            const colors = categoryColors[category] || categoryColors.Makeup;
+            return colors[0];
+        }
+
+        // Generate combos based on user selection  
+        function generateCombos() {
+            const selectedCategories = Array.from(document.querySelectorAll('.category-check:checked')).map(cb => cb.value);
+            const budget = parseInt(document.getElementById('budgetInput').value);
+            
+            if (selectedCategories.length === 0 || !budget) {
+                alert('Please select at least one category and enter your budget!');
+                return;
+            }
+            
+            if (budget < 100) {
+                alert('Budget should be at least ₹100');
+                return;
+            }
+            
+            // Show loading
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('resultsSection').style.display = 'none';
+            
+            // Update advisor text
+            updateAdvisorText(selectedCategories, budget);
+            
+            setTimeout(() => {
+                const filters = {
+                    highRating: document.getElementById('highRatingFilter').checked,
+                    discount: document.getElementById('discountFilter').checked,
+                    diversity: document.getElementById('diversityFilter').checked
+                };
+                
+                // Get products for selected categories
+                let selectedProducts = [];
+                selectedCategories.forEach(category => {
+                    selectedProducts = selectedProducts.concat(productData[category]);
+                });
+                
+                if (filters.diversity && selectedCategories.length === 1) {
+                    // Add some products from other categories for diversity
+                    Object.keys(productData).forEach(cat => {
+                        if (!selectedCategories.includes(cat)) {
+                            selectedProducts = selectedProducts.concat(productData[cat].slice(0, 5));
+                        }
+                    });
+                }
+                
+                const combos = generateMultipleCombos(selectedProducts, budget, filters);
+                currentCombos = combos;
+                
+                // Filter discounted combos if requested
+                let filteredCombos = combos;
+                if (filters.discount) {
+                    filteredCombos = combos.filter(combo => {
+                        const discountInfo = calculateDiscounts(combo.products);
+                        return discountInfo.discount > 0;
+                    });
+                }
+                
+                displayCombos(filteredCombos, budget, selectedCategories);
+                document.getElementById('loading').style.display = 'none';
+            }, 1500);
+        }
+
+        function updateAdvisorText(selectedCategories, budget) {
+            let text = '';
+            if (selectedCategories.length === 1) {
+                const category = selectedCategories[0];
+                const advisorTexts = {
+                    Makeup: `Perfect! Looking for ${category} within ₹${budget}. I'll find you high-rated combos with the best value!`,
+                    Skincare: `Great choice! For ₹${budget} skincare budget, I'll prioritize products with proven results and excellent ratings.`,
+                    Haircare: `Excellent! With ₹${budget} for haircare, I'll create combos that cover all your hair needs perfectly.`,
+                    Fragrances: `Wonderful! For ₹${budget} fragrance budget, I'll mix premium and everyday scents for the best value.`,
+                    Accessories: `Smart thinking! ₹${budget} for beauty accessories will get you professional-grade tools and organizers.`
+                };
+                text = advisorTexts[category] || `Analyzing ${category} products within ₹${budget} budget...`;
+            } else {
+                text = `Excellent choice! Analyzing ${selectedCategories.length} categories (${selectedCategories.join(', ')}) within ₹${budget} budget for the perfect multi-category combos! 🎯`;
+            }
+            document.getElementById('advisorText').textContent = text;
+        }
+
+        function displayCombos(combos, budget, selectedCategories = []) {
+            const combosGrid = document.getElementById('combosGrid');
+            const budgetTracker = document.getElementById('budgetTracker');
+            const resultsSection = document.getElementById('resultsSection');
+            
+            if (combos.length === 0) {
+                combosGrid.innerHTML = '<div style="text-align: center; padding: 2rem;"><h3>No suitable combos found</h3><p>Try increasing your budget or adjusting filters.</p></div>';
+                resultsSection.style.display = 'block';
+                return;
+            }
+            
+            // Show budget tracker
+            budgetTracker.style.display = 'block';
+            document.getElementById('totalBudget').textContent = `₹${budget}`;
+            
+            let html = '';
+            combos.forEach((combo, index) => {
+                const discountInfo = calculateDiscounts(combo.products);
+                const originalPrice = combo.totalPrice;
+                const discountedPrice = originalPrice * (1 - discountInfo.discount / 100);
+                
+                // Get category distribution
+                const categoryCount = {};
+                combo.products.forEach(product => {
+                    const cat = getCategoryForProduct(product.id);
+                    categoryCount[cat] = (categoryCount[cat] || 0) + 1;
+                });
+                
+                html += `
+                    <div class="combo-card" data-combo-index="${index}">
+                        <div class="combo-header">
+                            <h3 class="combo-title">${combo.title}</h3>
+                            <p style="opacity: 0.9;">${combo.description}</p>
+                            <div class="combo-stats">
+                                <div class="stat">
+                                    <div class="stat-value">${combo.products.length}</div>
+                                    <div class="stat-label">Items</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">₹${discountInfo.discount > 0 ? Math.round(discountedPrice) : originalPrice}</div>
+                                    <div class="stat-label">Total</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">${combo.averageRating.toFixed(1)} ⭐</div>
+                                    <div class="stat-label">Avg Rating</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="combo-body">
+                            ${combo.products.map((product, productIndex) => {
+                                const category = getCategoryForProduct(product.id);
+                                const gradient = generateProductImage(category, product.name);
+                                
+                                return `
+                                    <div class="product-item" data-product-id="${product.id}">
+                                        <div class="product-image" style="background: ${gradient}">${product.name.substring(0, 2).toUpperCase()}</div>
+                                        <div class="product-info">
+                                            <div class="product-name">${product.name}</div>
+                                            <div class="product-price">₹${product.price}</div>
+                                            <div class="product-rating">
+                                                ${generateStars(product.rating)}
+                                                <span>(${product.rating})</span>
+                                            </div>
+                                        </div>
+                                        <div class="category-badge">${category}</div>
+                                        <div class="combo-actions">
+                                            <button class="btn-action btn-swap" onclick="openSwapModal(${index}, ${productIndex})">Swap</button>
+                                            <button class="btn-action btn-remove" onclick="removeFromCombo(${index}, ${productIndex})">Remove</button>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                            
+                            ${discountInfo.discount > 0 ? `
+                                <div class="discount-info">
+                                    <h4>🎉 ${discountInfo.discount}% Discount Applied!</h4>
+                                    <p>Discount reason: ${discountInfo.reason}</p>
+                                    <div>
+                                        <span class="original-price">Original: ₹${originalPrice}</span>
+                                        <span class="discounted-price">Final: ₹${Math.round(discountedPrice)}</span>
+                                    </div>
+                                </div>
+                            ` : ''}
+                            
+                            <div class="combo-actions">
+                                <button class="btn-action btn-primary" onclick="saveCombo(${index})">💾 Save Combo</button>
+                                <button class="btn-action btn-secondary" onclick="shareCombo(${index})">📤 Share</button>
+                                <button class="btn-action btn-primary" onclick="checkoutCombo(${index})">🛒 Checkout</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            combosGrid.innerHTML = html;
+            resultsSection.style.display = 'block';
+            
+            // Update budget tracker with the first combo
+            updateBudgetTracker(combos[0], budget);
+        }
+
+        function generateStars(rating) {
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            let stars = '';
+            
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<span class="star">★</span>';
+            }
+            
+            if (hasHalfStar) {
+                stars += '<span class="star">☆</span>';
+            }
+            
+            return stars;
+        }
+
+        function updateBudgetTracker(combo, budget) {
+            const discountInfo = calculateDiscounts(combo.products);
+            const finalPrice = discountInfo.discount > 0 
+                ? combo.totalPrice * (1 - discountInfo.discount / 100)
+                : combo.totalPrice;
+            
+            const percentage = (finalPrice / budget) * 100;
+            document.getElementById('budgetFill').style.width = `${Math.min(percentage, 100)}%`;
+            document.getElementById('usedBudget').textContent = `₹${Math.round(finalPrice)}`;
+        }
+
+        // Swap and combo management functions
+        function openSwapModal(comboIndex, productIndex) {
+            const combo = currentCombos[comboIndex];
+            const product = combo.products[productIndex];
+            const category = getCategoryForProduct(product.id);
+            
+            swapContext = { comboIndex, productIndex, product, category };
+            
+            // Show current product
+            document.getElementById('currentProductInfo').innerHTML = `
+                <div class="product-item">
+                    <div class="product-image" style="background: ${generateProductImage(category, product.name)}">${product.name.substring(0, 2).toUpperCase()}</div>
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-price">₹${product.price}</div>
+                        <div class="product-rating">
+                            ${generateStars(product.rating)}
+                            <span>(${product.rating})</span>
+                        </div>
+                    </div>
+                    <div class="category-badge">${category}</div>
+                </div>
+            `;
+            
+            // Show swap suggestions
+            const suggestions = getSimilarProducts(product, category);
+            document.getElementById('swapSuggestions').innerHTML = suggestions.map(suggestion => `
+                <div class="swap-suggestion" onclick="swapProduct(${suggestion.id})">
+                    <div class="product-name">${suggestion.name}</div>
+                    <div class="product-price">₹${suggestion.price} ${suggestion.price < product.price ? '(Save ₹' + (product.price - suggestion.price) + ')' : suggestion.price > product.price ? '(+₹' + (suggestion.price - product.price) + ')' : ''}</div>
+                    <div class="product-rating">${generateStars(suggestion.rating)} (${suggestion.rating})</div>
+                </div>
+            `).join('');
+            
+            document.getElementById('swapModal').style.display = 'flex';
+        }
+        
+        function closeSwapModal() {
+            document.getElementById('swapModal').style.display = 'none';
+            swapContext = null;
+        }
+        
+        function getSimilarProducts(currentProduct, category) {
+            const categoryProducts = productData[category];
+            return categoryProducts
+                .filter(p => p.id !== currentProduct.id)
+                .sort((a, b) => {
+                    const aPriceDiff = Math.abs(a.price - currentProduct.price);
+                    const bPriceDiff = Math.abs(b.price - currentProduct.price);
+                    const aRatingDiff = Math.abs(a.rating - currentProduct.rating);
+                    const bRatingDiff = Math.abs(b.rating - currentProduct.rating);
+                    return (aPriceDiff + aRatingDiff * 100) - (bPriceDiff + bRatingDiff * 100);
+                })
+                .slice(0, 6);
+        }
+        
+        function swapProduct(newProductId) {
+            if (!swapContext) return;
+            
+            const newProduct = allProducts.find(p => p.id === newProductId);
+            if (newProduct) {
+                currentCombos[swapContext.comboIndex].products[swapContext.productIndex] = newProduct;
+                
+                // Recalculate combo stats
+                const combo = currentCombos[swapContext.comboIndex];
+                combo.totalPrice = combo.products.reduce((sum, p) => sum + p.price, 0);
+                combo.averageRating = combo.products.reduce((sum, p) => sum + p.rating, 0) / combo.products.length;
+                
+                // Refresh display
+                const selectedCategories = Array.from(document.querySelectorAll('.category-check:checked')).map(cb => cb.value);
+                const budget = parseInt(document.getElementById('budgetInput').value);
+                displayCombos(currentCombos, budget, selectedCategories);
+                
+                closeSwapModal();
+            }
+        }
+        
+        function removeFromCombo(comboIndex, productIndex) {
+            if (currentCombos[comboIndex].products.length <= 1) {
+                alert('Cannot remove the last product from combo!');
+                return;
+            }
+            
+            currentCombos[comboIndex].products.splice(productIndex, 1);
+            
+            // Recalculate combo stats
+            const combo = currentCombos[comboIndex];
+            combo.totalPrice = combo.products.reduce((sum, p) => sum + p.price, 0);
+            combo.averageRating = combo.products.reduce((sum, p) => sum + p.rating, 0) / combo.products.length;
+            
+            // Refresh display
+            const selectedCategories = Array.from(document.querySelectorAll('.category-check:checked')).map(cb => cb.value);
+            const budget = parseInt(document.getElementById('budgetInput').value);
+            displayCombos(currentCombos, budget, selectedCategories);
+        }
+        
+        function saveCombo(comboIndex) {
+            const combo = currentCombos[comboIndex];
+            alert(`Combo "${combo.title}" saved to your favorites! 💖`);
+        }
+        
+        function shareCombo(comboIndex) {
+            const combo = currentCombos[comboIndex];
+            alert(`Share link created for "${combo.title}"! 📤`);
+        }
+        
+        function checkoutCombo(comboIndex) {
+            const combo = currentCombos[comboIndex];
+            alert(`Proceeding to checkout with ${combo.products.length} items totaling ₹${combo.totalPrice}! 🛒`);
+        }
+        
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeProducts();
+            initializeProductFilters();
+            
+            // Add category checkbox listeners
+            document.querySelectorAll('.category-check').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const selectedCategories = Array.from(document.querySelectorAll('.category-check:checked')).map(cb => cb.value);
+                    if (selectedCategories.length > 0) {
+                        const totalProducts = selectedCategories.reduce((sum, cat) => sum + productData[cat].length, 0);
+                        document.getElementById('advisorText').textContent = 
+                            `${selectedCategories.join(' + ')} selected! We have ${totalProducts} amazing products across these categories. Enter your budget to see the magic! ✨`;
+                    } else {
+                        document.getElementById('advisorText').textContent = 'Select categories and budget to get AI-powered beauty combo recommendations!';
+                    }
+                });
+            });
+            
+            document.getElementById('budgetInput').addEventListener('input', function() {
+                const budget = this.value;
+                const selectedCategories = Array.from(document.querySelectorAll('.category-check:checked')).map(cb => cb.value);
+                if (budget && selectedCategories.length > 0) {
+                    document.getElementById('advisorText').textContent = 
+                        `Perfect! ₹${budget} budget for ${selectedCategories.join(' + ')}. Ready to generate your personalized combos? 🛍️`;
+                }
+            });
+        });
+        
+        // Start with intro page
+        window.addEventListener('load', function() {
+            showIntro();
+        });
+        
+    </script>
+</body>
+</html>
